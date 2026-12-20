@@ -1,0 +1,13 @@
+@model ProductListViewModel
+@{ViewData["Title"]="Shop";}<p class="eyebrow">The collection</p><h1>Shop Velora</h1>
+<form method="get" class="card p-3 my-4"><div class="row g-2">
+<div class="col-md-4"><input name="search" value="@Model.Search" class="form-control" placeholder="Search sofa, lamp, rug…"/></div>
+<div class="col-md-3"><select name="categoryId" class="form-select"><option value="">All rooms</option>
+@foreach(var c in Model.Categories){<option value="@c.Id" selected="@(Model.CategoryId==c.Id)">@c.Name</option>}</select></div>
+<div class="col-md-2"><select name="sort" class="form-select">
+<option value="newest" selected="@(Model.Sort=="newest")">Newest</option><option value="price-low" selected="@(Model.Sort=="price-low")">Price: low to high</option>
+<option value="price-high" selected="@(Model.Sort=="price-high")">Price: high to low</option><option value="name" selected="@(Model.Sort=="name")">Name</option></select></div>
+<div class="col-md-2 form-check align-self-center"><input class="form-check-input" type="checkbox" name="inStockOnly" value="true" checked="@Model.InStockOnly" id="s"/><label class="form-check-label" for="s">In stock only</label></div>
+<div class="col-md-1"><button class="btn btn-brand w-100">Filter</button></div></div></form>
+@if(Model.Products.Count==0){<div class="alert alert-light">No pieces match. Try clearing the filters.</div>}
+<div class="row g-4">@foreach(var p in Model.Products){<partial name="_ProductCard" model="p"/>}</div>
