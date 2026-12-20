@@ -1,0 +1,5 @@
+@model List<CustomerRowViewModel>
+@{ViewData["Title"]="Customers";}<h1>Customers</h1><partial name="_AdminNav"/>
+<table class="table"><thead><tr><th>Name</th><th>Email</th><th>City</th><th>Orders</th><th>Total spent</th><th></th></tr></thead><tbody>
+@foreach(var r in Model){<tr><td>@r.User.Profile?.FullName</td><td>@r.User.Email</td><td>@r.User.Profile?.City</td><td>@r.OrderCount</td>
+<td>Rs @r.TotalSpent.ToString("N0")</td><td><a asp-action="CustomerDetails" asp-route-id="@r.User.Id">View</a></td></tr>}</tbody></table>
